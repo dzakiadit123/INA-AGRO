@@ -260,13 +260,14 @@
               </div>
 
               <select id="presetDropdown" class="preset-select" aria-label="Pilih Contoh Kondisi Lahan Komoditas">
-                <option value="shallot" selected>Contoh: Bawang Merah</option>
+                <option value="" selected disabled>-- Pilih Contoh Uji (Opsional) --</option>
+                <option value="shallot">Contoh: Bawang Merah</option>
                 <option value="garlic">Contoh: Bawang Putih</option>
                 <option value="red_chili">Contoh: Cabai Merah</option>
                 <option value="bird_eye_chili">Contoh: Cabai Rawit</option>
                 <option value="maize">Contoh: Jagung</option>
                 <option value="potato">Contoh: Kentang</option>
-                <option value="anomali">Uji Kondisi Cuaca Ekstrem</option>
+                <!--<option value="anomali">Uji Kondisi Cuaca Ekstrem</option>-->
               </select>
             </div>
 
@@ -281,8 +282,9 @@
 
                 <div class="field-group" style="margin-bottom:0;">
                   <label class="field-label" for="lokasiWilayah">Lokasi lahan (Tingkat Kecamatan / Wilayah Agroekologi)</label>
-                  <select id="lokasiWilayah" class="select-box">
-                    <option value="Kec. Brebes, Kab. Brebes (Sentra Bawang Merah)" selected>Kec. Brebes, Kab. Brebes (Sentra Bawang Merah)</option>
+                  <select id="lokasiWilayah" class="select-box" required>
+                    <option value="" selected disabled>-- Pilih Lokasi Kecamatan / Wilayah Agroekologi --</option>
+                    <option value="Kec. Brebes, Kab. Brebes (Sentra Bawang Merah)">Kec. Brebes, Kab. Brebes (Sentra Bawang Merah)</option>
                     <option value="Kec. Sembalun, Kab. Lombok Timur (Dataran Tinggi)">Kec. Sembalun, Kab. Lombok Timur (Dataran Tinggi)</option>
                     <option value="Kec. Lembang, Kab. Bandung Barat">Kec. Lembang, Kab. Bandung Barat</option>
                     <option value="Kec. Pare, Kab. Kediri">Kec. Pare, Kab. Kediri</option>
@@ -311,7 +313,7 @@
                   <div>
                     <label class="field-label" for="inputN">Nitrogen (N)</label>
                     <div class="input-with-unit">
-                      <input id="inputN" type="number" step="1" min="0" max="200" value="92" required />
+                      <input id="inputN" type="number" step="1" min="55" max="145" placeholder="Contoh: 92" required />
                       <span class="unit-suffix">kg/ha</span>
                     </div>
                     <span class="field-hint">Rentang kurasi: 55 – 145 kg/ha</span>
@@ -320,7 +322,7 @@
                   <div>
                     <label class="field-label" for="inputP">Fosfor (P)</label>
                     <div class="input-with-unit">
-                      <input id="inputP" type="number" step="1" min="0" max="200" value="56" required />
+                      <input id="inputP" type="number" step="1" min="30" max="105" placeholder="Contoh: 56" required />
                       <span class="unit-suffix">kg/ha</span>
                     </div>
                     <span class="field-hint">Rentang kurasi: 30 – 105 kg/ha</span>
@@ -329,16 +331,16 @@
                   <div>
                     <label class="field-label" for="inputK">Kalium (K)</label>
                     <div class="input-with-unit">
-                      <input id="inputK" type="number" step="1" min="0" max="250" value="86" required />
+                      <input id="inputK" type="number" step="1" min="14" max="168" placeholder="Contoh: 86" required />
                       <span class="unit-suffix">kg/ha</span>
                     </div>
-                    <span class="field-hint">Rentang kurasi: 14 – 170 kg/ha</span>
+                    <span class="field-hint">Rentang kurasi: 14 – 168 kg/ha</span>
                   </div>
 
                   <div>
                     <label class="field-label" for="inputTemp">Suhu (°C)</label>
                     <div class="input-with-unit">
-                      <input id="inputTemp" type="number" step="0.1" min="5" max="45" value="28.2" required />
+                      <input id="inputTemp" type="number" step="0.1" min="13.5" max="32.5" placeholder="Contoh: 28.2" required />
                       <span class="unit-suffix">°C</span>
                     </div>
                     <span class="field-hint">Rentang kurasi: 13.5 – 32.5 °C</span>
@@ -347,7 +349,7 @@
                   <div>
                     <label class="field-label" for="inputHumidity">Kelembapan (%)</label>
                     <div class="input-with-unit">
-                      <input id="inputHumidity" type="number" step="0.1" min="10" max="100" value="64" required />
+                      <input id="inputHumidity" type="number" step="0.1" min="50" max="90" placeholder="Contoh: 64" required />
                       <span class="unit-suffix">%</span>
                     </div>
                     <span class="field-hint">Rentang kurasi: 50 – 90 %</span>
@@ -356,7 +358,7 @@
                   <div>
                     <label class="field-label" for="inputPh">pH tanah</label>
                     <div class="input-with-unit">
-                      <input id="inputPh" type="number" step="0.1" min="3.5" max="9.9" value="6.3" required />
+                      <input id="inputPh" type="number" step="0.1" min="4.9" max="7.3" placeholder="Contoh: 6.3" required />
                       <span class="unit-suffix">pH</span>
                     </div>
                     <span class="field-hint">Rentang kurasi: 4.9 – 7.3</span>
@@ -365,7 +367,7 @@
                   <div style="grid-column: 1 / -1;">
                     <label class="field-label" for="inputRainfall">Curah hujan (mm/bulan)</label>
                     <div class="input-with-unit">
-                      <input id="inputRainfall" type="number" step="0.1" min="0" max="500" value="82" required />
+                      <input id="inputRainfall" type="number" step="0.1" min="40" max="240" placeholder="Contoh: 82" required />
                       <span class="unit-suffix">mm/bln</span>
                     </div>
                     <span class="field-hint">Rentang kurasi: 40 – 240 mm/bulan</span>

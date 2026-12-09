@@ -22,13 +22,13 @@ predictor = InaAgroPredictor()
 
 
 class LandConditionInput(BaseModel):
-    N: float = Field(..., ge=0.0, le=200.0, description="Rasio kandungan Nitrogen (kg/ha)")
-    P: float = Field(..., ge=0.0, le=200.0, description="Rasio kandungan Fosfor (kg/ha)")
-    K: float = Field(..., ge=0.0, le=250.0, description="Rasio kandungan Kalium (kg/ha)")
-    temperature: float = Field(..., ge=5.0, le=45.0, description="Suhu rata-rata (°C)")
-    humidity: float = Field(..., ge=10.0, le=100.0, description="Kelembapan udara relatif (%)")
-    ph: float = Field(..., ge=3.5, le=9.9, description="Tingkat keasaman tanah (pH)")
-    rainfall: float = Field(..., ge=0.0, le=500.0, description="Curah hujan bulanan (mm/bulan)")
+    N: float = Field(..., ge=55.0, le=145.0, description="Rasio kandungan Nitrogen (kg/ha)")
+    P: float = Field(..., ge=30.0, le=105.0, description="Rasio kandungan Fosfor (kg/ha)")
+    K: float = Field(..., ge=14.0, le=168.0, description="Rasio kandungan Kalium (kg/ha)")
+    temperature: float = Field(..., ge=13.5, le=32.5, description="Suhu rata-rata (°C)")
+    humidity: float = Field(..., ge=50.0, le=90.0, description="Kelembapan udara relatif (%)")
+    ph: float = Field(..., ge=4.9, le=7.3, description="Tingkat keasaman tanah (pH)")
+    rainfall: float = Field(..., ge=40.0, le=240.0, description="Curah hujan bulanan (mm/bulan)")
     lokasi_wilayah: Optional[str] = Field(
         default="Kec. Dramaga, Kab. Bogor",
         description="Lokasi tingkat kecamatan/wilayah agroekologi",

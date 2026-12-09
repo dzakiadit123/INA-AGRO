@@ -161,7 +161,7 @@ function enterApplication(user) {
   document.getElementById("profileEmailVal").textContent = user.email;
 }
 
-function switchTab(tabName) {
+function switchTab(tabName, keepForm = false) {
   document.querySelectorAll(".nav-pill-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
   });
@@ -169,8 +169,17 @@ function switchTab(tabName) {
     view.classList.toggle("hidden", view.id !== `view-${tabName}`);
   });
   if (tabName === "rekomendasi") {
+    if (!keepForm) {
+      resetLandForm();
+    }
     showWizardInputStep();
   }
+}
+
+function resetLandForm() {
+  document.getElementById("landConditionForm").reset();
+  document.getElementById("presetDropdown").value = "";
+  syncConsentCheckboxes();
 }
 
 function showWizardInputStep() {
@@ -252,7 +261,7 @@ function bindAllEvents() {
     const key = btn.getAttribute("data-try-preset");
     document.getElementById("presetDropdown").value = key;
     applyPreset(key);
-    switchTab("rekomendasi");
+    switchTab("rekomendasi", true);
   });
 
   document.getElementById("presetDropdown").addEventListener("change", (e) => {

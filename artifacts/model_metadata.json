@@ -112,6 +112,11 @@
     }
   ],
   "algorithm": "RandomForestClassifier (Scikit-learn)",
+  "selected_model": {
+    "algorithm": "RandomForestClassifier",
+    "selection_criterion": "Top-1 accuracy tertinggi di Validation Set",
+    "train_test_gap_points": 11.48
+  },
   "features": [
     "N",
     "P",
