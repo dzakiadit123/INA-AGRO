@@ -328,6 +328,7 @@ function bindAllEvents() {
     setTimeout(() => { btn.textContent = "Simpan Riwayat"; }, 1800);
   });
 
+/*
   document.getElementById("viewDetailBtn").addEventListener("click", () => {
     if (!currentPrediction) return;
     document.getElementById("jsonPreviewBox").textContent = JSON.stringify(currentPrediction, null, 2);
@@ -337,6 +338,7 @@ function bindAllEvents() {
   document.getElementById("closeDetailModal").addEventListener("click", () => {
     document.getElementById("detailModal").classList.add("hidden");
   });
+*/
 
   document.getElementById("profileConsentCheckbox").addEventListener("change", (e) => {
     localStorage.setItem(STORAGE_KEYS.CONSENT, JSON.stringify(e.target.checked));
