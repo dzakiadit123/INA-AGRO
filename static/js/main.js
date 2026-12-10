@@ -94,8 +94,8 @@ const PRESET_SCENARIOS = {
   },
   anomali: {
     lokasi_wilayah: "Kec. Cisarua, Kab. Bogor (Uji Curah Hujan Ekstrem)",
-    N: 20, P: 15, K: 15,
-    temperature: 36.5, humidity: 88, ph: 4.5, rainfall: 295,
+    N: 60, P: 35, K: 20,
+    temperature: 32.0, humidity: 88, ph: 5.0, rainfall: 235,
   },
 };
 

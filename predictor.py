@@ -53,33 +53,33 @@ class InaAgroPredictor:
 
     @staticmethod
     def _classify_confidence_label(score_pct: float) -> str:
-        if score_pct >= 55.0:
+        if score_pct >= 75.0:
             return "Tinggi"
-        if score_pct >= 25.0:
+        if score_pct >= 45.0:
             return "Sedang"
         return "Rendah"
 
     @staticmethod
     def _map_suitability_class(score_pct: float, has_anomaly: bool) -> Dict[str, str]:
-        if has_anomaly and score_pct < 25.0:
+        if has_anomaly and score_pct < 45.0:
             return {
                 "kode": "BL",
                 "nama": "Kelas BL - Belum Dinilai",
-                "deskripsi": "Parameter iklim atau hara berada di luar sebaran normal kurasi dataset Kaggle; perlu verifikasi lapangan.",
+                "deskripsi": "Parameter iklim atau hara berada di tepi sebaran normal kurasi dataset Kaggle; perlu verifikasi lapangan.",
             }
-        if score_pct >= 65.0:
+        if score_pct >= 75.0:
             return {
                 "kode": "S1",
                 "nama": "Kelas S1 - Sangat Sesuai",
                 "deskripsi": "Kondisi unsur hara tanah dan agroklimat sangat mendukung pertumbuhan optimal.",
             }
-        if score_pct >= 35.0:
+        if score_pct >= 45.0:
             return {
                 "kode": "S2",
                 "nama": "Kelas S2 - Cukup Sesuai",
                 "deskripsi": "Lahan mempunyai pembatas ringan yang dapat diatasi dengan pemupukan berimbang.",
             }
-        if score_pct >= 15.0:
+        if score_pct >= 17.0:
             return {
                 "kode": "S3",
                 "nama": "Kelas S3 - Sesuai Marginal",
@@ -94,27 +94,27 @@ class InaAgroPredictor:
     @staticmethod
     def detect_anomalies(payload: Dict[str, Any]) -> List[Dict[str, str]]:
         anomalies = []
-        if float(payload["rainfall"]) > 260:
+        if float(payload["rainfall"]) > 215.0:
             anomalies.append({
                 "parameter": "Curah Hujan Tinggi",
-                "pesan": f"Curah hujan {payload['rainfall']} mm/bulan berisiko memicu busuk umbi/akar pada hortikultura; pastikan bedengan berdrainase baik.",
+                "pesan": f"Curah hujan {payload['rainfall']} mm/bulan berada di tepi atas kurasi (40–240 mm/bln) dan berisiko memicu busuk umbi/akar; pastikan bedengan berdrainase baik.",
             })
-        elif float(payload["rainfall"]) < 35:
+        elif float(payload["rainfall"]) < 50.0:
             anomalies.append({
                 "parameter": "Curah Hujan Sangat Rendah",
-                "pesan": f"Curah hujan {payload['rainfall']} mm/bulan memerlukan dukungan irigasi tambahan.",
+                "pesan": f"Curah hujan {payload['rainfall']} mm/bulan berada di tepi bawah kurasi (40–240 mm/bln) dan memerlukan dukungan irigasi tambahan.",
             })
 
-        if float(payload["temperature"]) > 35.0 or float(payload["temperature"]) < 12.0:
+        if float(payload["temperature"]) > 31.5 or float(payload["temperature"]) < 15.0:
             anomalies.append({
                 "parameter": "Suhu Ekstrem",
-                "pesan": f"Suhu {payload['temperature']} °C berada di tepi sebaran iklim budidaya komoditas INA Agro.",
+                "pesan": f"Suhu {payload['temperature']} °C berada di tepi sebaran kurasi iklim (13.5–32.5 °C) budidaya komoditas INA Agro.",
             })
 
-        if float(payload["ph"]) < 4.8 or float(payload["ph"]) > 7.8:
+        if float(payload["ph"]) < 5.2 or float(payload["ph"]) > 7.1:
             anomalies.append({
                 "parameter": "pH Tanah Ekstrem",
-                "pesan": f"pH tanah {payload['ph']} berada di luar rentang ideal (5.3–7.2); pertimbangkan pengapuran dolomit.",
+                "pesan": f"pH tanah {payload['ph']} berada di tepi rentang kurasi (4.9–7.3); pertimbangkan pengapuran dolomit atau pembenah tanah.",
             })
         return anomalies
 
